@@ -28,6 +28,8 @@ namespace PoisonedPawn
             GenerateChessBoard(board);
 
             BoardDataManager boardDataManager = new BoardDataManager();
+
+            GeneratePieces(boardDataManager, board);
         }
 
         private static void SetBoardBackground(MainWindow.ChessBoardParts board)
@@ -103,19 +105,32 @@ namespace PoisonedPawn
 
         private static void GenerateChessBoard(MainWindow.ChessBoardParts board)
         {
-            List<Rectangle> chessSquares = board.ChessBoardGrid.Children.OfType<Rectangle>().ToList();
+            // List<Rectangle> chessSquares = board.ChessBoardGrid.Children.OfType<Rectangle>().ToList();
+            List<Grid> squareContainers = board.ChessBoardGrid.Children.OfType<Grid>().ToList();
             BoardAndPieceColor startRowDisplayMode = BoardAndPieceColor.Black;
-            for (byte i = 0; i < chessSquares.Count; ++i)
+
+            //for (byte i = 0; i < chessSquares.Count; ++i)
+            //{
+            //    Rectangle currentRectangle = chessSquares[i];
+
+            //    if ((i % 8) == 0)
+            //        ToggleStartColor(ref startRowDisplayMode);
+
+            //    if (startRowDisplayMode == BoardAndPieceColor.White)
+            //        currentRectangle.Fill = (i % 2 == 0) ? whiteSquareColor : blackSquareColor;
+            //    else
+            //        currentRectangle.Fill = (i % 2 == 0) ? blackSquareColor : whiteSquareColor;
+            //}
+
+            foreach (Grid squareContainer in squareContainers)
             {
-                Rectangle currentRectangle = chessSquares[i];
+                int row = Grid.GetRow(squareContainer);
+                int col = Grid.GetColumn(squareContainer);
+                bool isLight = (row + col) % 2 == 0;
 
-                if ((i % 8) == 0)
-                    ToggleStartColor(ref startRowDisplayMode);
-
-                if (startRowDisplayMode == BoardAndPieceColor.White)
-                    currentRectangle.Fill = (i % 2 == 0) ? whiteSquareColor : blackSquareColor;
-                else
-                    currentRectangle.Fill = (i % 2 == 0) ? blackSquareColor : whiteSquareColor;
+                Rectangle rect = squareContainer.Children.OfType<Rectangle>().FirstOrDefault();
+                if (rect != null)
+                    rect.Fill = isLight ? whiteSquareColor : blackSquareColor;
             }
         }
 
@@ -129,16 +144,22 @@ namespace PoisonedPawn
 
         private static void GeneratePieces(BoardDataManager boardDataManager, MainWindow.ChessBoardParts board)
         {
-            for (byte i = 0; i < 8; ++i)
+            for (int i = 0; i < 8; ++i)
             {
-                for (byte j = 0; j < 8; ++j)
+                for (int j = 0; j < 8; ++j)
                 {
-                    Label pieceLabel = new Label();
-                    pieceLabel.Content = boardDataManager.boardData[i, j].ToString();
+                    Grid squareContainer = GetGridElement(board.ChessBoardGrid, i, j) as Grid;
+                    if (squareContainer == null) continue;
 
-                    Rectangle square = GetGridElement(board.ChessBoardGrid, i, j) as Rectangle;
-                    //if (square != null)
-                        
+                    TextBlock pieceText = squareContainer.Children.OfType<TextBlock>().FirstOrDefault();
+                    if (pieceText == null) continue;
+
+                    if (boardDataManager.boardData[i, j] != null)
+                    {
+                        pieceText.Text = boardDataManager.boardData[i, j].ToString();
+                        pieceText.Foreground = boardDataManager.boardData[i, j].pieceColor == 
+                            BoardAndPieceColor.White ? Brushes.White : Brushes.Black;
+                    }
                 }
             }
         }
