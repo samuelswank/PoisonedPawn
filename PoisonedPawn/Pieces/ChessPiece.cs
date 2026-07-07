@@ -26,6 +26,11 @@ namespace PoisonedPawn.Pieces
             return "Chess Piece";
         }
 
+        public virtual string GetUnicode()
+        {
+            return "Chess Piece";
+        }
+
         public virtual void Move(Tuple<byte, byte> newPosition)
         {
             if (MoveIsLegal(newPosition))

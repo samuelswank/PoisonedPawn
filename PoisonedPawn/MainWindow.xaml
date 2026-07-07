@@ -10,7 +10,7 @@
 		<Style x:Key="PieceTextStyle" TargetType="TextBlock">
 			<Setter Property="HorizontalAlignment" Value="Center" />
 			<Setter Property="VerticalAlignment" Value="Center" />
-			<Setter Property="FontSize" Value="20" />
+			<Setter Property="FontSize" Value="42" />
 			<Setter Property="FontWeight" Value="Bold" />
 			<!-- Default foreground (can be overridden in code) -->
 			<Setter Property="Foreground" Value="White" />

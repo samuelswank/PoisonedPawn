@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PoisonedPawn")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d28730e340dbf85738b70bbbafb38435e964d642")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+05496eafdb958fe7a9a9ec4b4036609bc86177f1")]
 [assembly: System.Reflection.AssemblyProductAttribute("PoisonedPawn")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PoisonedPawn")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

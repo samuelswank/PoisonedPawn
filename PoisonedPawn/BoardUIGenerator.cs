@@ -156,7 +156,7 @@ namespace PoisonedPawn
 
                     if (boardDataManager.boardData[i, j] != null)
                     {
-                        pieceText.Text = boardDataManager.boardData[i, j].ToString();
+                        pieceText.Text = boardDataManager.boardData[i, j].GetUnicode();
                         pieceText.Foreground = boardDataManager.boardData[i, j].pieceColor == 
                             BoardAndPieceColor.White ? Brushes.White : Brushes.Black;
                     }
