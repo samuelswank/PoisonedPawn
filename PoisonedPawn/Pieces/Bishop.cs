@@ -21,6 +21,12 @@ namespace PoisonedPawn.Pieces
             return "Bishop";
         }
 
+        public override string GetUnicode()
+        {
+            int codePoint = (pieceColor == BoardAndPieceColor.White) ? 0x2657 : 0x265D;
+            return char.ConvertFromUtf32(codePoint);
+        }
+
         public override bool MoveIsLegal(Tuple<byte, byte> newPosition)
         {
             throw new NotImplementedException();

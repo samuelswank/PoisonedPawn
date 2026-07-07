@@ -18,3 +18,4 @@ C:\Users\samuelswank\source\repos\PoisonedPawn\PoisonedPawn\obj\Debug\net8.0-win
 C:\Users\samuelswank\source\repos\PoisonedPawn\PoisonedPawn\obj\Debug\net8.0-windows\PoisonedPawn.pdb
 C:\Users\samuelswank\source\repos\PoisonedPawn\PoisonedPawn\obj\Debug\net8.0-windows\PoisonedPawn.genruntimeconfig.cache
 C:\Users\samuelswank\source\repos\PoisonedPawn\PoisonedPawn\obj\Debug\net8.0-windows\ref\PoisonedPawn.dll
+C:\Users\samuelswank\source\repos\PoisonedPawn\PoisonedPawn\obj\Debug\net8.0-windows\PoisonedPawn.sourcelink.json

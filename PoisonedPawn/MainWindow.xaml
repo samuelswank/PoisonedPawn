@@ -6,6 +6,16 @@
         xmlns:local="clr-namespace:PoisonedPawn"
         mc:Ignorable="d"
         Title="Poisoned Pawn" Height="650" Width="650">
+	<Window.Resources>
+		<Style x:Key="PieceTextStyle" TargetType="TextBlock">
+			<Setter Property="HorizontalAlignment" Value="Center" />
+			<Setter Property="VerticalAlignment" Value="Center" />
+			<Setter Property="FontSize" Value="42" />
+			<Setter Property="FontWeight" Value="Bold" />
+			<!-- Default foreground (can be overridden in code) -->
+			<Setter Property="Foreground" Value="White" />
+		</Style>
+	</Window.Resources>
     <!-- Main Grid -->
     <Grid x:Name="MainGrid">
         <Grid.ColumnDefinitions>
@@ -71,7 +81,6 @@
                 <RowDefinition Height="1*" />
                 <RowDefinition Height="1*" />
                 <RowDefinition Height="1*" />
-                <RowDefinition Height="1*" />
             </Grid.RowDefinitions>
             <Label Grid.Row="0" x:Name="RowLabelLeft0" />
             <Label Grid.Row="1" x:Name="RowLabelLeft1" />
@@ -85,7 +94,6 @@
         <!-- Grid for right board row labels -->
         <Grid x:Name="RightLabels" Grid.Row="1" Grid.Column="2">
             <Grid.RowDefinitions>
-                <RowDefinition Height="1*" />
                 <RowDefinition Height="1*" />
                 <RowDefinition Height="1*" />
                 <RowDefinition Height="1*" />
@@ -128,141 +136,427 @@
                     <RowDefinition Height="1*" />
                 </Grid.RowDefinitions>
                 <!-- Top Row Squares -->
-            <Rectangle x:Name="a8h1" Grid.Column="0" Grid.Row="0">
-                </Rectangle>
-                <Rectangle x:Name="b8g1" Grid.Column="1" Grid.Row="0">
-                </Rectangle>
-                <Rectangle x:Name="c8f1" Grid.Column="2" Grid.Row="0">
-                </Rectangle>
-                <Rectangle x:Name="d8e1" Grid.Column="3" Grid.Row="0">
-                </Rectangle>
-                <Rectangle x:Name="e8d1" Grid.Column="4" Grid.Row="0">
-                </Rectangle>
-                <Rectangle x:Name="f8c1" Grid.Column="5" Grid.Row="0">
-                </Rectangle>
-                <Rectangle x:Name="g8b1" Grid.Column="6" Grid.Row="0">
-                </Rectangle>
-                <Rectangle x:Name="h8a1" Grid.Column="7" Grid.Row="0">
-                </Rectangle>
+				<!-- Rectangle-Only Implementation -->
+				<!--
+					<Rectangle x:Name="b8g1" Grid.Column="1" Grid.Row="0">
+					</Rectangle>
+					<Rectangle x:Name="c8f1" Grid.Column="2" Grid.Row="0">
+					</Rectangle>
+					<Rectangle x:Name="d8e1" Grid.Column="3" Grid.Row="0">
+					</Rectangle>
+					<Rectangle x:Name="e8d1" Grid.Column="4" Grid.Row="0">
+					</Rectangle>
+					<Rectangle x:Name="f8c1" Grid.Column="5" Grid.Row="0">
+					</Rectangle>
+					<Rectangle x:Name="g8b1" Grid.Column="6" Grid.Row="0">
+					</Rectangle>
+					<Rectangle x:Name="h8a1" Grid.Column="7" Grid.Row="0">
+					</Rectangle>
+				-->
+				<!-- Grid-TextBlock Implementation -->
+				<Grid x:Name="Square0_0"  Grid.Column="0" Grid.Row="0">
+					<Rectangle x:Name="a8h1"></Rectangle>
+					<TextBlock x:Name="Piece0_0" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square1_0"  Grid.Column="1" Grid.Row="0">
+					<Rectangle x:Name="b8g1"></Rectangle>
+					<TextBlock x:Name="Piece1_0" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square2_0"  Grid.Column="2" Grid.Row="0">
+					<Rectangle x:Name="c8f1"></Rectangle>
+					<TextBlock x:Name="Piece2_0" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square3_0"  Grid.Column="3" Grid.Row="0">
+					<Rectangle x:Name="d8e1"></Rectangle>
+					<TextBlock x:Name="Piece3_0" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square4_0"  Grid.Column="4" Grid.Row="0">
+					<Rectangle x:Name="e8d1"></Rectangle>
+					<TextBlock x:Name="Piece4_0" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square5_0"  Grid.Column="5" Grid.Row="0">
+					<Rectangle x:Name="f8c1"></Rectangle>
+					<TextBlock x:Name="Piece5_0" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square6_0"  Grid.Column="6" Grid.Row="0">
+					<Rectangle x:Name="g8b1"></Rectangle>
+					<TextBlock x:Name="Piece6_0" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square7_0"  Grid.Column="7" Grid.Row="0">
+					<Rectangle x:Name="h8a1"></Rectangle>
+					<TextBlock x:Name="Piece7_0" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
                 <!-- 2nd Row Squares -->
-                <Rectangle x:Name="a7h2" Grid.Column="0" Grid.Row="1">
-                </Rectangle>
-                <Rectangle x:Name="b7g2" Grid.Column="1" Grid.Row="1">
-                </Rectangle>
-                <Rectangle x:Name="c7f2" Grid.Column="2" Grid.Row="1">
-                </Rectangle>
-                <Rectangle x:Name="d7e2" Grid.Column="3" Grid.Row="1">
-                </Rectangle>
-                <Rectangle x:Name="e7d2" Grid.Column="4" Grid.Row="1">
-                </Rectangle>
-                <Rectangle x:Name="f7c2" Grid.Column="5" Grid.Row="1">
-                </Rectangle>
-                <Rectangle x:Name="g7b2" Grid.Column="6" Grid.Row="1">
-                </Rectangle>
-                <Rectangle x:Name="h7a2" Grid.Column="7" Grid.Row="1">
-                </Rectangle>
+				<!-- Rectangle-Only Implementation -->
+				<!--
+					<Rectangle x:Name="a7h2" Grid.Column="0" Grid.Row="1">
+					</Rectangle>
+					<Rectangle x:Name="b7g2" Grid.Column="1" Grid.Row="1">
+					</Rectangle>
+					<Rectangle x:Name="c7f2" Grid.Column="2" Grid.Row="1">
+					</Rectangle>
+					<Rectangle x:Name="d7e2" Grid.Column="3" Grid.Row="1">
+					</Rectangle>
+					<Rectangle x:Name="e7d2" Grid.Column="4" Grid.Row="1">
+					</Rectangle>
+					<Rectangle x:Name="f7c2" Grid.Column="5" Grid.Row="1">
+					</Rectangle>
+					<Rectangle x:Name="g7b2" Grid.Column="6" Grid.Row="1">
+					</Rectangle>
+					<Rectangle x:Name="h7a2" Grid.Column="7" Grid.Row="1">
+					</Rectangle>
+				-->
+				<!-- Grid-TextBlock Implementation -->
+				<Grid x:Name="Square0_1"  Grid.Column="0" Grid.Row="1">
+					<Rectangle x:Name="a7h2"></Rectangle>
+					<TextBlock x:Name="Piece0_1" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square1_1"  Grid.Column="1" Grid.Row="1">
+					<Rectangle x:Name="b7g2"></Rectangle>
+					<TextBlock x:Name="Piece1_1" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square2_1"  Grid.Column="2" Grid.Row="1">
+					<Rectangle x:Name="c7f2"></Rectangle>
+					<TextBlock x:Name="Piece2_1" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square3_1"  Grid.Column="3" Grid.Row="1">
+					<Rectangle x:Name="d7e2"></Rectangle>
+					<TextBlock x:Name="Piece3_1" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square4_1"  Grid.Column="4" Grid.Row="1">
+					<Rectangle x:Name="e7d2"></Rectangle>
+					<TextBlock x:Name="Piece4_1" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square5_1"  Grid.Column="5" Grid.Row="1">
+					<Rectangle x:Name="f7c2"></Rectangle>
+					<TextBlock x:Name="Piece5_1" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square6_1"  Grid.Column="6" Grid.Row="1">
+					<Rectangle x:Name="g7b2"></Rectangle>
+					<TextBlock x:Name="Piece6_1" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square7_1"  Grid.Column="7" Grid.Row="1">
+					<Rectangle x:Name="h7a2"></Rectangle>
+					<TextBlock x:Name="Piece7_1" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
                 <!-- 3rd Row Squares -->
-                <Rectangle x:Name="a6h3" Grid.Column="0" Grid.Row="2">
-                </Rectangle>
-                <Rectangle x:Name="b6g3" Grid.Column="1" Grid.Row="2">
-                </Rectangle>
-                <Rectangle x:Name="c6f3" Grid.Column="2" Grid.Row="2">
-                </Rectangle>
-                <Rectangle x:Name="d6e3" Grid.Column="3" Grid.Row="2">
-                </Rectangle>
-                <Rectangle x:Name="e6d3" Grid.Column="4" Grid.Row="2">
-                </Rectangle>
-                <Rectangle x:Name="f6c3" Grid.Column="5" Grid.Row="2">
-                </Rectangle>
-                <Rectangle x:Name="g6b3" Grid.Column="6" Grid.Row="2">
-                </Rectangle>
-                <Rectangle x:Name="h6a3" Grid.Column="7" Grid.Row="2">
-                </Rectangle>
+				<!-- Rectangle-Only Implementation -->
+				<!--
+					<Rectangle x:Name="a6h3" Grid.Column="0" Grid.Row="2">
+					</Rectangle>
+					<Rectangle x:Name="b6g3" Grid.Column="1" Grid.Row="2">
+					</Rectangle>
+					<Rectangle x:Name="c6f3" Grid.Column="2" Grid.Row="2">
+					</Rectangle>
+					<Rectangle x:Name="d6e3" Grid.Column="3" Grid.Row="2">
+					</Rectangle>
+					<Rectangle x:Name="e6d3" Grid.Column="4" Grid.Row="2">
+					</Rectangle>
+					<Rectangle x:Name="f6c3" Grid.Column="5" Grid.Row="2">
+					</Rectangle>
+					<Rectangle x:Name="g6b3" Grid.Column="6" Grid.Row="2">
+					</Rectangle>
+					<Rectangle x:Name="h6a3" Grid.Column="7" Grid.Row="2">
+					</Rectangle>
+				-->
+				<!-- Grid-TextBlock Implementation -->
+				<Grid x:Name="Square0_2"  Grid.Column="0" Grid.Row="2">
+					<Rectangle x:Name="a6h3"></Rectangle>
+					<TextBlock x:Name="Piece0_2" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square1_2"  Grid.Column="1" Grid.Row="2">
+					<Rectangle x:Name="b6g3"></Rectangle>
+					<TextBlock x:Name="Piece1_2" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square2_2"  Grid.Column="2" Grid.Row="2">
+					<Rectangle x:Name="c6f3"></Rectangle>
+					<TextBlock x:Name="Piece2_2" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square3_2"  Grid.Column="3" Grid.Row="2">
+					<Rectangle x:Name="d6e3"></Rectangle>
+					<TextBlock x:Name="Piece3_2" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square4_2"  Grid.Column="4" Grid.Row="2">
+					<Rectangle x:Name="e6d3"></Rectangle>
+					<TextBlock x:Name="Piece4_2" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square5_2"  Grid.Column="5" Grid.Row="2">
+					<Rectangle x:Name="f6c3"></Rectangle>
+					<TextBlock x:Name="Piece5_2" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square6_2"  Grid.Column="6" Grid.Row="2">
+					<Rectangle x:Name="g6b3"></Rectangle>
+					<TextBlock x:Name="Piece6_2" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square7_2"  Grid.Column="7" Grid.Row="2">
+					<Rectangle x:Name="h6a3"></Rectangle>
+					<TextBlock x:Name="Piece7_2" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
                 <!-- 4th Row Squares -->
-                <Rectangle x:Name="a5h4" Grid.Column="0" Grid.Row="3">
-                </Rectangle>
-                <Rectangle x:Name="b5g4" Grid.Column="1" Grid.Row="3">
-                </Rectangle>
-                <Rectangle x:Name="c5f4" Grid.Column="2" Grid.Row="3">
-                </Rectangle>
-                <Rectangle x:Name="d5e4" Grid.Column="3" Grid.Row="3">
-                </Rectangle>
-                <Rectangle x:Name="e5d4" Grid.Column="4" Grid.Row="3">
-                </Rectangle>
-                <Rectangle x:Name="f5c4" Grid.Column="5" Grid.Row="3">
-                </Rectangle>
-                <Rectangle x:Name="g5b4" Grid.Column="6" Grid.Row="3">
-                </Rectangle>
-                <Rectangle x:Name="h5a4" Grid.Column="7" Grid.Row="3">
-                </Rectangle>
+				<!-- Rectangle-Only Implementation -->
+				<!--
+					<Rectangle x:Name="a5h4" Grid.Column="0" Grid.Row="3">
+					</Rectangle>
+					<Rectangle x:Name="b5g4" Grid.Column="1" Grid.Row="3">
+					</Rectangle>
+					<Rectangle x:Name="c5f4" Grid.Column="2" Grid.Row="3">
+					</Rectangle>
+					<Rectangle x:Name="d5e4" Grid.Column="3" Grid.Row="3">
+					</Rectangle>
+					<Rectangle x:Name="e5d4" Grid.Column="4" Grid.Row="3">
+					</Rectangle>
+					<Rectangle x:Name="f5c4" Grid.Column="5" Grid.Row="3">
+					</Rectangle>
+					<Rectangle x:Name="g5b4" Grid.Column="6" Grid.Row="3">
+					</Rectangle>
+					<Rectangle x:Name="h5a4" Grid.Column="7" Grid.Row="3">
+					</Rectangle>
+				-->
+				<!-- Grid-TextBlock Implementation -->
+				<Grid x:Name="Square0_3"  Grid.Column="0" Grid.Row="3">
+					<Rectangle x:Name="a5h4"></Rectangle>
+					<TextBlock x:Name="Piece0_3" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square1_3"  Grid.Column="1" Grid.Row="3">
+					<Rectangle x:Name="b5g4"></Rectangle>
+					<TextBlock x:Name="Piece1_3" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square2_3"  Grid.Column="2" Grid.Row="3">
+					<Rectangle x:Name="c5f4"></Rectangle>
+					<TextBlock x:Name="Piece2_3" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square3_3"  Grid.Column="3" Grid.Row="3">
+					<Rectangle x:Name="d5e4"></Rectangle>
+					<TextBlock x:Name="Piece3_3" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square4_3"  Grid.Column="4" Grid.Row="3">
+					<Rectangle x:Name="e5d4"></Rectangle>
+					<TextBlock x:Name="Piece4_3" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square5_3"  Grid.Column="5" Grid.Row="3">
+					<Rectangle x:Name="f5c4"></Rectangle>
+					<TextBlock x:Name="Piece5_3" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square6_3"  Grid.Column="6" Grid.Row="3">
+					<Rectangle x:Name="g5b4"></Rectangle>
+					<TextBlock x:Name="Piece6_3" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square7_3"  Grid.Column="7" Grid.Row="3">
+					<Rectangle x:Name="h5a4"></Rectangle>
+					<TextBlock x:Name="Piece7_3" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
                 <!-- 5th Row Squares -->
-                <Rectangle x:Name="a4h5" Grid.Column="0" Grid.Row="4">
-                </Rectangle>
-                <Rectangle x:Name="b4g5" Grid.Column="1" Grid.Row="4">
-                </Rectangle>
-                <Rectangle x:Name="c4f5" Grid.Column="2" Grid.Row="4">
-                </Rectangle>
-                <Rectangle x:Name="d4e5" Grid.Column="3" Grid.Row="4">
-                </Rectangle>
-                <Rectangle x:Name="e4d5" Grid.Column="4" Grid.Row="4">
-                </Rectangle>
-                <Rectangle x:Name="f4c5" Grid.Column="5" Grid.Row="4">
-                </Rectangle>
-                <Rectangle x:Name="g4b5" Grid.Column="6" Grid.Row="4">
-                </Rectangle>
-                <Rectangle x:Name="h4a5" Grid.Column="7" Grid.Row="4">
-                </Rectangle>
+				<!-- Rectangle-Only Implementation -->
+				<!--
+					<Rectangle x:Name="a4h5" Grid.Column="0" Grid.Row="4">
+					</Rectangle>
+					<Rectangle x:Name="b4g5" Grid.Column="1" Grid.Row="4">
+					</Rectangle>
+					<Rectangle x:Name="c4f5" Grid.Column="2" Grid.Row="4">
+					</Rectangle>
+					<Rectangle x:Name="d4e5" Grid.Column="3" Grid.Row="4">
+					</Rectangle>
+					<Rectangle x:Name="e4d5" Grid.Column="4" Grid.Row="4">
+					</Rectangle>
+					<Rectangle x:Name="f4c5" Grid.Column="5" Grid.Row="4">
+					</Rectangle>
+					<Rectangle x:Name="g4b5" Grid.Column="6" Grid.Row="4">
+					</Rectangle>
+					<Rectangle x:Name="h4a5" Grid.Column="7" Grid.Row="4">
+					</Rectangle>
+				-->
+				<!-- Grid-TextBlock Implementation -->
+				<Grid x:Name="Square0_4"  Grid.Column="0" Grid.Row="4">
+					<Rectangle x:Name="a4h5"></Rectangle>
+					<TextBlock x:Name="Piece0_4" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square1_4"  Grid.Column="1" Grid.Row="4">
+					<Rectangle x:Name="b4g5"></Rectangle>
+					<TextBlock x:Name="Piece1_4" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square2_4"  Grid.Column="2" Grid.Row="4">
+					<Rectangle x:Name="c4f5"></Rectangle>
+					<TextBlock x:Name="Piece2_4" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square3_4"  Grid.Column="3" Grid.Row="4">
+					<Rectangle x:Name="d4e5"></Rectangle>
+					<TextBlock x:Name="Piece3_4" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square4_4"  Grid.Column="4" Grid.Row="4">
+					<Rectangle x:Name="e4d5"></Rectangle>
+					<TextBlock x:Name="Piece4_4" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square5_4"  Grid.Column="5" Grid.Row="4">
+					<Rectangle x:Name="f4c5"></Rectangle>
+					<TextBlock x:Name="Piece5_4" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square6_4"  Grid.Column="6" Grid.Row="4">
+					<Rectangle x:Name="g4b5"></Rectangle>
+					<TextBlock x:Name="Piece6_4" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square7_4"  Grid.Column="7" Grid.Row="4">
+					<Rectangle x:Name="h4a5"></Rectangle>
+					<TextBlock x:Name="Piece7_4" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
                 <!-- 6th Row Squares -->
-                <Rectangle x:Name="a3h6" Grid.Column="0" Grid.Row="5">
-                </Rectangle>
-                <Rectangle x:Name="b3g6" Grid.Column="1" Grid.Row="5">
-                </Rectangle>
-                <Rectangle x:Name="c3f6" Grid.Column="2" Grid.Row="5">
-                </Rectangle>
-                <Rectangle x:Name="d3e6" Grid.Column="3" Grid.Row="5">
-                </Rectangle>
-                <Rectangle x:Name="e3d6" Grid.Column="4" Grid.Row="5">
-                </Rectangle>
-                <Rectangle x:Name="f3c6" Grid.Column="5" Grid.Row="5">
-                </Rectangle>
-                <Rectangle x:Name="g3b6" Grid.Column="6" Grid.Row="5">
-                </Rectangle>
-                <Rectangle x:Name="h3a6" Grid.Column="7" Grid.Row="5">
-                </Rectangle>
+				<!-- Rectangle-Only Implementation -->
+				<!--
+					<Rectangle x:Name="a3h6" Grid.Column="0" Grid.Row="5">
+					</Rectangle>
+					<Rectangle x:Name="b3g6" Grid.Column="1" Grid.Row="5">
+					</Rectangle>
+					<Rectangle x:Name="c3f6" Grid.Column="2" Grid.Row="5">
+					</Rectangle>
+					<Rectangle x:Name="d3e6" Grid.Column="3" Grid.Row="5">
+					</Rectangle>
+					<Rectangle x:Name="e3d6" Grid.Column="4" Grid.Row="5">
+					</Rectangle>
+					<Rectangle x:Name="f3c6" Grid.Column="5" Grid.Row="5">
+					</Rectangle>
+					<Rectangle x:Name="g3b6" Grid.Column="6" Grid.Row="5">
+					</Rectangle>
+					<Rectangle x:Name="h3a6" Grid.Column="7" Grid.Row="5">
+					</Rectangle>
+				-->
+				<!-- Grid-TextBlock Implementation -->
+				<Grid x:Name="Square0_5"  Grid.Column="0" Grid.Row="5">
+					<Rectangle x:Name="a3h6"></Rectangle>
+					<TextBlock x:Name="Piece0_5" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square1_5"  Grid.Column="1" Grid.Row="5">
+					<Rectangle x:Name="b3g6"></Rectangle>
+					<TextBlock x:Name="Piece1_5" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square2_5"  Grid.Column="2" Grid.Row="5">
+					<Rectangle x:Name="c3f6"></Rectangle>
+					<TextBlock x:Name="Piece2_5" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square3_5"  Grid.Column="3" Grid.Row="5">
+					<Rectangle x:Name="d3e6"></Rectangle>
+					<TextBlock x:Name="Piece3_5" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square4_5"  Grid.Column="4" Grid.Row="5">
+					<Rectangle x:Name="e3d6"></Rectangle>
+					<TextBlock x:Name="Piece4_5" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square5_5"  Grid.Column="5" Grid.Row="5">
+					<Rectangle x:Name="f3c6"></Rectangle>
+					<TextBlock x:Name="Piece5_5" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square6_5"  Grid.Column="6" Grid.Row="5">
+					<Rectangle x:Name="g3b6"></Rectangle>
+					<TextBlock x:Name="Piece6_5" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square7_5"  Grid.Column="7" Grid.Row="5">
+					<Rectangle x:Name="h3a6"></Rectangle>
+					<TextBlock x:Name="Piece7_5" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
                 <!-- 7th Row Squares -->
-                <Rectangle x:Name="a2h7" Grid.Column="0" Grid.Row="6">
+				<!-- Rectangle-Only Implementation -->
+				<!--
+					<Rectangle x:Name="a2h7" Grid.Column="0" Grid.Row="6">
+					</Rectangle>
+					<Rectangle x:Name="b2g7" Grid.Column="1" Grid.Row="6">
+					</Rectangle>
+					<Rectangle x:Name="c2f7" Grid.Column="2" Grid.Row="6">
+					</Rectangle>
+					<Rectangle x:Name="d2e7" Grid.Column="3" Grid.Row="6">
+					</Rectangle>
+					<Rectangle x:Name="e2d7" Grid.Column="4" Grid.Row="6">
+					</Rectangle>
+					<Rectangle x:Name="f2c7" Grid.Column="5" Grid.Row="6">
+					</Rectangle>
+					<Rectangle x:Name="g2b7" Grid.Column="6" Grid.Row="6">
+					</Rectangle>
+					<Rectangle x:Name="h2a7" Grid.Column="7" Grid.Row="6">
+					</Rectangle>
+				-->
+				<!-- Grid-TextBlock Implementation -->
+				<Grid x:Name="Square0_6"  Grid.Column="0" Grid.Row="6">
+					<Rectangle x:Name="a2h7"></Rectangle>
+					<TextBlock x:Name="Piece0_6" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square1_6"  Grid.Column="1" Grid.Row="6">
+					<Rectangle x:Name="b2g7"></Rectangle>
+					<TextBlock x:Name="Piece1_6" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square2_6"  Grid.Column="2" Grid.Row="6">
+					<Rectangle x:Name="c2f7"></Rectangle>
+					<TextBlock x:Name="Piece2_6" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square3_6"  Grid.Column="3" Grid.Row="6">
+					<Rectangle x:Name="d2e7"></Rectangle>
+					<TextBlock x:Name="Piece3_6" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square4_6"  Grid.Column="4" Grid.Row="6">
+					<Rectangle x:Name="e2d7"></Rectangle>
+					<TextBlock x:Name="Piece4_6" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square5_6"  Grid.Column="5" Grid.Row="6">
+					<Rectangle x:Name="f2c7"></Rectangle>
+					<TextBlock x:Name="Piece5_6" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square6_6"  Grid.Column="6" Grid.Row="6">
+					<Rectangle x:Name="g2b7"></Rectangle>
+					<TextBlock x:Name="Piece6_6" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square7_6"  Grid.Column="7" Grid.Row="6">
+					<Rectangle x:Name="h2a7"></Rectangle>
+					<TextBlock x:Name="Piece7_6" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+                <!-- Bottom Row Squares -->
+				<!-- Rectangle-Only Implementation -->
+				<!--
+					<Rectangle x:Name="a1h8" Grid.Column="0" Grid.Row="7">
+					</Rectangle>
+					<Rectangle x:Name="b1g8" Grid.Column="1" Grid.Row="7">
+					</Rectangle>
+					<Rectangle x:Name="c1f8" Grid.Column="2" Grid.Row="7">
+					</Rectangle>
+					<Rectangle x:Name="d1e8" Grid.Column="3" Grid.Row="7">
+					</Rectangle>
+					<Rectangle x:Name="e1d8" Grid.Column="4" Grid.Row="7">
+					</Rectangle>
+					<Rectangle x:Name="f1c8" Grid.Column="5" Grid.Row="7">
+					</Rectangle>
+					<Rectangle x:Name="g1b8" Grid.Column="6" Grid.Row="7">
+					</Rectangle>
+					<Rectangle x:Name="h1a8" Grid.Column="7" Grid.Row="7">
                 </Rectangle>
-                <Rectangle x:Name="b2g7" Grid.Column="1" Grid.Row="6">
-                </Rectangle>
-                <Rectangle x:Name="c2f7" Grid.Column="2" Grid.Row="6">
-                </Rectangle>
-                <Rectangle x:Name="d2e7" Grid.Column="3" Grid.Row="6">
-                </Rectangle>
-                <Rectangle x:Name="e2d7" Grid.Column="4" Grid.Row="6">
-                </Rectangle>
-                <Rectangle x:Name="f2c7" Grid.Column="5" Grid.Row="6">
-                </Rectangle>
-                <Rectangle x:Name="g2b7" Grid.Column="6" Grid.Row="6">
-                </Rectangle>
-                <Rectangle x:Name="h2a7" Grid.Column="7" Grid.Row="6">
-                </Rectangle>
-                <!-- 8th Row Squares -->
-                <Rectangle x:Name="a1h8" Grid.Column="0" Grid.Row="7">
-                </Rectangle>
-                <Rectangle x:Name="b1g8" Grid.Column="1" Grid.Row="7">
-                </Rectangle>
-                <Rectangle x:Name="c1f8" Grid.Column="2" Grid.Row="7">
-                </Rectangle>
-                <Rectangle x:Name="d1e8" Grid.Column="3" Grid.Row="7">
-                </Rectangle>
-                <Rectangle x:Name="e1d8" Grid.Column="4" Grid.Row="7">
-                </Rectangle>
-                <Rectangle x:Name="f1c8" Grid.Column="5" Grid.Row="7">
-                </Rectangle>
-                <Rectangle x:Name="g1b8" Grid.Column="6" Grid.Row="7">
-                </Rectangle>
-                <Rectangle x:Name="h1a8" Grid.Column="7" Grid.Row="7">
-                </Rectangle>
+				-->
+				<!-- Grid-TextBlock Implementation -->
+				<Grid x:Name="Square0_7"  Grid.Column="0" Grid.Row="7">
+					<Rectangle x:Name="a1h8"></Rectangle>
+					<TextBlock x:Name="Piece0_7" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square1_7"  Grid.Column="1" Grid.Row="7">
+					<Rectangle x:Name="b1g8"></Rectangle>
+					<TextBlock x:Name="Piece1_7" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square2_7"  Grid.Column="2" Grid.Row="7">
+					<Rectangle x:Name="c1f8"></Rectangle>
+					<TextBlock x:Name="Piece2_7" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square3_7"  Grid.Column="3" Grid.Row="7">
+					<Rectangle x:Name="d1e8"></Rectangle>
+					<TextBlock x:Name="Piece3_7" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square4_7"  Grid.Column="4" Grid.Row="7">
+					<Rectangle x:Name="e1d8"></Rectangle>
+					<TextBlock x:Name="Piece4_7" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square5_7"  Grid.Column="5" Grid.Row="7">
+					<Rectangle x:Name="f1c8"></Rectangle>
+					<TextBlock x:Name="Piece5_7" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square6_7"  Grid.Column="6" Grid.Row="7">
+					<Rectangle x:Name="g1b8"></Rectangle>
+					<TextBlock x:Name="Piece6_7" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
+				<Grid x:Name="Square7_7"  Grid.Column="7" Grid.Row="7">
+					<Rectangle x:Name="h1a8"></Rectangle>
+					<TextBlock x:Name="Piece7_7" Style="{StaticResource PieceTextStyle}" />
+				</Grid>
             </Grid>
         </Border>
     </Grid>

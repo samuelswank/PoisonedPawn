@@ -47,8 +47,8 @@ namespace PoisonedPawn
             boardData[0, 1] = knightB8;
             boardData[0, 2] = bishopC8;
             boardData[0, 3] = queenD8;
-            boardData[0, 5] = kingE8;
-            boardData[0, 6]= bishopF8;
+            boardData[0, 4] = kingE8;
+            boardData[0, 5]= bishopF8;
             boardData[0, 6] = knightG8;
             boardData[0, 7]= rookH8;
         }
@@ -66,21 +66,21 @@ namespace PoisonedPawn
         {
             for (byte i = 0; i < 8; ++i)
             {
-                Pawn pawn = new Pawn(BoardAndPieceColor.Black, new Tuple<byte, byte>(6, i));
+                Pawn pawn = new Pawn(BoardAndPieceColor.White, new Tuple<byte, byte>(6, i));
                 boardData[6, i] = pawn;
             }
         }
 
         private void PopulateBottomRow()
         {
-            Rook rookA1 = new Rook(BoardAndPieceColor.Black, new Tuple<byte, byte>(0, 0));
-            Knight knightB1 = new Knight(BoardAndPieceColor.Black, new Tuple<byte, byte>(0, 1));
-            Bishop bishopC1 = new Bishop(BoardAndPieceColor.Black, new Tuple<byte, byte>(0, 2));
-            Queen queenD1 = new Queen(BoardAndPieceColor.Black, new Tuple<byte, byte>(0, 3));
-            King kingE1 = new King(BoardAndPieceColor.Black, new Tuple<byte, byte>(0, 4));
-            Bishop bishopF1 = new Bishop(BoardAndPieceColor.Black, new Tuple<byte, byte>(0, 5));
-            Knight knightG1 = new Knight(BoardAndPieceColor.Black, new Tuple<byte, byte>(0, 6));
-            Rook rookH1 = new Rook(BoardAndPieceColor.Black, new Tuple<byte, byte>(0, 7));
+            Rook rookA1 = new Rook(BoardAndPieceColor.White, new Tuple<byte, byte>(0, 0));
+            Knight knightB1 = new Knight(BoardAndPieceColor.White, new Tuple<byte, byte>(0, 1));
+            Bishop bishopC1 = new Bishop(BoardAndPieceColor.White, new Tuple<byte, byte>(0, 2));
+            Queen queenD1 = new Queen(BoardAndPieceColor.White, new Tuple<byte, byte>(0, 3));
+            King kingE1 = new King(BoardAndPieceColor.White, new Tuple<byte, byte>(0, 4));
+            Bishop bishopF1 = new Bishop(BoardAndPieceColor.White, new Tuple<byte, byte>(0, 5));
+            Knight knightG1 = new Knight(BoardAndPieceColor.White, new Tuple<byte, byte>(0, 6));
+            Rook rookH1 = new Rook(BoardAndPieceColor.White, new Tuple<byte, byte>(0, 7));
 
             boardData[7, 0] = rookA1;
             boardData[7, 1] = knightB1;
